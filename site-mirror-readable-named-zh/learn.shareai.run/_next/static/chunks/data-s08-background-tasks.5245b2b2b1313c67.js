@@ -1,0 +1,80 @@
+/*
+ * 这是原文件 `5245b2b2b1313c67.js` 的可读重命名副本。
+ * 类型：数据块（data chunk）。
+ * 章节：s08 / Background Tasks。
+ * 用途：Agent executes long-running tasks in background threads
+ * 这类文件主要是页面内容数据，不是手写源码文件。
+ */
+
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push([
+  "object" == typeof document ? document.currentScript : void 0,
+  95624,
+  (t) => {
+    // 这里把课程章节的数据注册给前端查看器。
+    // 里面通常包含章节元信息，以及页面要渲染的步骤内容。
+    t.v({
+      version: "s08",
+      title: "Background Tasks",
+      description: "Agent executes long-running tasks in background threads",
+      steps: [
+        {
+          type: "user_message",
+          content:
+            "Run the test suite and while it's running, fix the linting errors",
+          annotation: "Two tasks that can run concurrently",
+        },
+        {
+          type: "assistant_text",
+          content:
+            "I'll start the tests in the background and fix linting in parallel.",
+          annotation: "Agent recognizes opportunity for concurrent execution",
+        },
+        {
+          type: "tool_call",
+          content: "pytest tests/ -v --timeout=300",
+          toolName: "background_task",
+          annotation:
+            "BackgroundManager spawns a thread for long-running test suite",
+        },
+        {
+          type: "system_event",
+          content:
+            "[BackgroundManager] Thread spawned: task_001\nRunning: pytest tests/ -v --timeout=300\nStatus: in_progress",
+          annotation: "Thread is running independently -- main loop continues",
+        },
+        {
+          type: "tool_result",
+          content: "Background task started: task_001",
+          toolName: "background_task",
+          annotation: "Control returns immediately to the agent",
+        },
+        {
+          type: "tool_call",
+          content: "ruff check --fix .",
+          toolName: "bash",
+          annotation: "Agent works on linting while tests run in background",
+        },
+        {
+          type: "tool_result",
+          content: "Fixed 12 linting errors in 5 files",
+          toolName: "bash",
+          annotation: "Linting fixed concurrently with tests",
+        },
+        {
+          type: "system_event",
+          content:
+            "[Notification] Background task_001 completed\nResult: 47 tests passed, 2 failed\nFailed: test_auth.py::test_token_expiry, test_api.py::test_rate_limit",
+          annotation:
+            "Background thread notifies main loop via notification queue",
+        },
+        {
+          type: "assistant_text",
+          content:
+            "Linting is fixed. Tests finished: 47 passed, 2 failed. I'll fix the failing tests now.",
+          annotation:
+            "Non-blocking execution via threads + queue enables parallel work",
+        },
+      ],
+    });
+  },
+]);
