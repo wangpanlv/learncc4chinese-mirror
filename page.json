@@ -1,0 +1,8 @@
+{
+  "name": "learn.shareai.run mirror",
+  "siteDir": "site-mirror/learn.shareai.run",
+  "port": 8000,
+  "openPath": "/zh/",
+  "pythonCommand": "python3",
+  "autoOpenBrowser": true
+}
